@@ -11,7 +11,7 @@ BookLog: 책 감상을 기록하면 AI가 요약과 추천 3권을 붙여 주는
 - 요청받은 단계 하나만 구현하고, 그 단계의 "완료 확인"을 직접 실행해 통과한 뒤 커밋한다. 커밋 메시지는 PRD에 단계별로 정해져 있다.
 - PRD에 없는 기능(로그인, 수정, 검색, 별점, 배포)은 추가하지 않는다.
 - 막히면 설계를 임의로 바꾸지 말고 문제를 먼저 설명한다.
-- 현재 상태: 1단계(초기 설정)까지 완료. 아직 테스트 코드와 린터는 없다. 테스트는 5단계에서 Playwright MCP로 한다(PRD 8절).
+- 현재 상태: 2단계(기록 추가/목록/삭제 API)까지 완료. 아직 테스트 코드와 린터는 없다. 테스트는 5단계에서 Playwright MCP로 한다(PRD 8절).
 
 ## 명령
 
@@ -20,9 +20,7 @@ PowerShell 기준.
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe app.py                              # http://127.0.0.1:5000
-.venv\Scripts\python.exe -m flask --app app run --port 5001  # 5000번이 사용 중일 때
-$env:MOCK_AI = "1"; .venv\Scripts\python.exe app.py          # 가짜 AI 응답 (3단계부터)
+$env:MOCK_AI = "1"; .venv\Scripts\python.exe app.py   # http://127.0.0.1:5001 (PORT로 변경 가능)
 ```
 
 - 5000번 포트는 이 PC의 다른 앱이 쓰고 있을 수 있다. 그 프로세스를 끄지 말고 다른 포트를 쓰며, 응답이 BookLog의 것인지 확인한다.
