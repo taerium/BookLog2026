@@ -37,6 +37,13 @@ MOCK_RESULT = {
 
 app = Flask(__name__)
 app.json.ensure_ascii = False
+app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
+
+HTTP_ERROR_MESSAGES = {
+    404: "요청한 주소를 찾을 수 없습니다.",
+    405: "허용되지 않는 요청 방식입니다.",
+    413: "요청 본문이 너무 큽니다. (최대 64KB)",
+}
 
 
 def get_db():
@@ -160,6 +167,15 @@ def error(message, status):
     return jsonify(error=message), status
 
 
+def is_allowed_origin():
+    """Origin 헤더가 없거나 이 서버 자신의 주소면 True."""
+    origin = request.headers.get("Origin")
+    if origin is None:
+        return True
+    port = request.environ["SERVER_PORT"]
+    return origin in (f"http://127.0.0.1:{port}", f"http://localhost:{port}")
+
+
 def validate_book(data):
     """(정리한 값, None) 또는 (None, 오류 메시지)를 돌려준다."""
     if not isinstance(data, dict):
@@ -217,6 +233,9 @@ def create_book():
 
 @app.post("/api/books/<int:book_id>/analyze")
 def analyze_book(book_id):
+    # 다른 웹사이트가 보낸 요청으로 AI 호출 한도가 소모되지 않게 한다.
+    if not is_allowed_origin():
+        return error("허용되지 않은 출처의 요청입니다.", 403)
     row = find_book(book_id)
     if row:
         row = run_analysis(row)
@@ -240,7 +259,7 @@ def delete_book(book_id):
 
 @app.errorhandler(HTTPException)
 def handle_http_error(exc):
-    return error(exc.description, exc.code)
+    return error(HTTP_ERROR_MESSAGES.get(exc.code, exc.description), exc.code)
 
 
 @app.errorhandler(Exception)

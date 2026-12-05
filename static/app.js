@@ -149,6 +149,12 @@ async function retryAnalysis(id, button) {
     if (book.ai_status === "failed") showMessage("AI 분석에 다시 실패했습니다.", true);
   } catch (error) {
     showMessage(error.message, true);
+    // 404는 이미 삭제된 기록이므로 화면에서도 지운다.
+    if (error.status === 404) {
+      bookList.querySelector(`[data-id="${id}"]`)?.remove();
+      updateEmptyMessage();
+      return;
+    }
     button.disabled = false;
     button.textContent = "다시 시도";
   }
