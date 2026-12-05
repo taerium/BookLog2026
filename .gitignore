@@ -1,0 +1,5 @@
+.env
+.playwright-mcp/
+*.db
+__pycache__/
+.venv/
