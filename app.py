@@ -18,7 +18,7 @@ LABELS = {"title": "제목", "author": "저자", "note": "감상"}
 MAX_ID = 2**63 - 1  # SQLite INTEGER 최댓값
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_MODEL = "google/gemma-4-31b-it:free"
+DEFAULT_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
 SYSTEM_PROMPT = (
     "너는 독서 감상을 요약하고 비슷한 책을 추천하는 도우미다. "
     "JSON만 출력. 형식: "
