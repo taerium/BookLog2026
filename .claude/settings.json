@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Write(./.claude/agents/**)",
+      "Edit(./.claude/agents/**)"
+    ],
+    "deny": [
+      "Read(./.env)"
+    ]
+  }
+}
