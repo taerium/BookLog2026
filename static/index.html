@@ -4,10 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BookLog</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
 </head>
 <body>
   <header>
     <h1>BookLog</h1>
   </header>
+
+  <main>
+    <form id="book-form" novalidate>
+      <fieldset id="form-fields">
+        <label for="title">제목</label>
+        <input id="title" type="text" maxlength="100" required autocomplete="off">
+
+        <label for="author">저자 (선택)</label>
+        <input id="author" type="text" maxlength="50" autocomplete="off">
+
+        <label for="note">감상</label>
+        <textarea id="note" rows="4" maxlength="1000" required></textarea>
+
+        <button id="save-btn" type="submit">저장</button>
+      </fieldset>
+      <p id="message" role="status"></p>
+    </form>
+
+    <p id="empty-message" data-testid="empty-message" hidden>아직 기록이 없어요. 첫 책을 남겨보세요.</p>
+    <ul id="book-list"></ul>
+  </main>
 </body>
 </html>
